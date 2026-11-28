@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import bz2
 import gzip
 import json
+import lzma
 import subprocess
 import tempfile
 import time
@@ -39,7 +41,7 @@ def validate(tool: str, arguments: list[str]) -> list[str]:
         raise ValidationError(f"{tool} needs: {' '.join(TOOLS[tool]['args'])}")
     cleaned: list[str] = []
     for arg in arguments:
-        looks_like_path = arg.endswith((".fasta", ".fa", ".fna", ".fastq", ".vcf", ".txt", ".gz")) or "/" in arg or "\\" in arg
+        looks_like_path = arg.endswith((".fasta", ".fa", ".fna", ".fastq", ".vcf", ".txt", ".gz", ".bz2", ".xz")) or "/" in arg or "\\" in arg
         if looks_like_path:
             path = Path(arg)
             if not path.exists():
@@ -51,15 +53,17 @@ def validate(tool: str, arguments: list[str]) -> list[str]:
 
 
 def prepare_inputs(arguments: list[str]) -> tuple[list[str], list[Path]]:
-    """Transparently decompress .gz inputs into temporary plain files."""
+    """Transparently decompress .gz, .bz2 and .xz inputs to temporary files."""
     prepared: list[str] = []
     temporary: list[Path] = []
     for arg in arguments:
-        if not arg.endswith(".gz"):
+        compressed = next((s for s in (".gz", ".bz2", ".xz") if arg.endswith(s)), None)
+        if compressed is None:
             prepared.append(arg)
             continue
-        handle = tempfile.NamedTemporaryFile(delete=False, suffix=Path(arg).stem[:-3] or ".txt")
-        with gzip.open(arg, "rb") as source:
+        opener = {".gz": gzip.open, ".bz2": bz2.open, ".xz": lzma.open}[compressed]
+        handle = tempfile.NamedTemporaryFile(delete=False, suffix="." + Path(arg).stem)
+        with opener(arg, "rb") as source:
             handle.write(source.read())
         handle.close()
         temporary.append(Path(handle.name))

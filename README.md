@@ -97,9 +97,11 @@ genome-lab.exe run gc-content sample.fasta --output gc.json
 
 ```bat
 genome-lab.exe run gc-content sample.fasta.gz
+genome-lab.exe run fasta-stats assembly.fasta.bz2
+genome-lab.exe run kmer-counter reads.fastq.xz 5 20
 ```
 
-`.gz` FASTA, FASTQ and VCF files are decompressed transparently into temporary files. The original filename is preserved in the audit trail.
+`.gz`, `.bz2` and `.xz` FASTA, FASTQ and VCF files are decompressed transparently into temporary files. The original filename is preserved in the audit trail.
 
 ### 10. Reproducibility audit
 
@@ -125,6 +127,20 @@ genome-lab.exe profile qc --report qc-panel.html
 ```
 
 Panels (`qc`, `assembly`, `variant`, `engineering`, `evolution`) group related analyses into one workflow, similar to a small nf-core pipeline.
+
+### 13. AI agent integration (MCP-style)
+
+```bat
+genome-lab.exe mcp
+```
+
+Speaks line-delimited JSON-RPC 2.0 over stdio: `initialize`, `ping`, `tools/list` and `tools/call`. All twenty analyses are exposed as tools with an `args` array, so an AI assistant can discover and run them without learning the CLI. This follows the current wave of genomics MCP servers used to connect sequence analysis to research agents.
+
+Example request:
+
+```json
+{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"gc-content","arguments":{"args":["sample.fasta"]}}}
+```
 
 ## Bundled analyses
 
@@ -160,7 +176,7 @@ All twenty cover images are in `assets/`.
 
 ## Built from current professional needs
 
-Active projects in this space show where single-purpose tools fall short. `fastp` offers an all-in-one FASTQ preprocessor, `seqkit` provides a broad sequence toolkit, `Nextflow` supplies workflow orchestration and `GATK` handles production variant analysis. Recent issue threads in `vcftools` and `nf-core` still report compressed-input problems, and provenance is a recurring requirement in genomics data projects. Genome Lab answers those gaps directly: transparent gzip inputs, hash-based audit trails, CSV export and named analysis panels.
+Active projects in this space show where single-purpose tools fall short. `fastp` offers an all-in-one FASTQ preprocessor, `seqkit` provides a broad sequence toolkit, `Nextflow` supplies workflow orchestration and `GATK` handles production variant analysis. Recent issue threads in `vcftools` and `nf-core` still report compressed-input problems, and provenance is a recurring requirement in genomics data projects. A strong 2026 trend is genomics MCP servers (`genomics-mcp`, `folklore-mcp`, `plant-genomics-mcp`) that let AI research agents call analysis tools directly. Genome Lab answers these needs: transparent multi-format compressed inputs, hash-based audit trails, CSV export, named analysis panels and an MCP-style stdio interface.
 
 ## Architecture
 

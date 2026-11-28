@@ -8,6 +8,7 @@ from pathlib import Path
 
 from . import __version__
 from .batch import batch_run
+from .mcp import serve as serve_mcp
 from .demo import demo, examples_dir
 from .profiles import available as profiles_available
 from .profiles import run_profile
@@ -54,6 +55,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("serve", help="start the local web dashboard")
     p.add_argument("--port", type=int, default=8765)
+    sub.add_parser("mcp", help="serve analyses over MCP-style stdio JSON-RPC for AI agents")
     return parser
 
 
@@ -108,6 +110,8 @@ def main() -> None:
             raise SystemExit(1)
     elif args.command == "serve":
         serve(args.port)
+    elif args.command == "mcp":
+        serve_mcp()
 
 
 if __name__ == "__main__":

@@ -2,9 +2,12 @@ from pathlib import Path
 
 import pytest
 
+import bz2
 import gzip
+import lzma
 
 from genomeworkbench.demo import demo
+from genomeworkbench.mcp import handle as mcp_handle
 from genomeworkbench.profiles import PROFILES, run_profile
 from genomeworkbench.provenance import append
 from genomeworkbench.report import render, write_csv, write_report
@@ -51,15 +54,25 @@ def test_demo_runs_every_tool(tmp_path: Path):
     assert target.exists()
 
 
-def test_gzip_input_is_decompressed(tmp_path: Path):
+@pytest.mark.parametrize("suffix, opener", [(".gz", gzip.open), (".bz2", bz2.open), (".xz", lzma.open)])
+def test_compressed_inputs_are_decompressed(tmp_path: Path, suffix, opener):
     raw = tmp_path / "sample.fasta"
     raw.write_text(">s\nAAGCCT\n", encoding="utf-8")
-    packed = tmp_path / "sample.fasta.gz"
-    with gzip.open(packed, "wb") as handle:
+    packed = tmp_path / ("sample.fasta" + suffix)
+    with opener(packed, "wb") as handle:
         handle.write(raw.read_bytes())
     result = run("gc-content", [str(packed)])
     assert result.ok, result.stderr
     assert result.data[0]["gc_percent"] == 50
+
+
+def test_mcp_protocol():
+    init = mcp_handle({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
+    assert init["result"]["serverInfo"]["name"] == "genome-lab"
+    listing = mcp_handle({"jsonrpc": "2.0", "id": 2, "method": "tools/list"})
+    assert len(listing["result"]["tools"]) == 20
+    unknown = mcp_handle({"jsonrpc": "2.0", "id": 3, "method": "nope"})
+    assert unknown["error"]["code"] == -32601
 
 
 def test_audit_and_csv(tmp_path: Path):
