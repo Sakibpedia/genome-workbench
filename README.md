@@ -19,13 +19,13 @@ The twenty individual repositories are deliberately small and auditable. That is
 
 ## Install
 
-Download `dist/genome-lab.exe` from the Releases page, or build it yourself:
+Download the `dist` folder from the Releases page and run `dist\genome-lab.exe`, or build it yourself:
 
 ```bat
 build.bat
 ```
 
-The build bundles all twenty analysis executables and the image assets into one file using PyInstaller.
+The build creates a slim `dist\genome-lab.exe` plus a `dist\bin` folder containing the twenty analysis executables and a `dist\examples` folder with sample data. Keeping the analyzers beside the application (instead of inside it) cuts the executable from 53 MB to roughly 10 MB while remaining a simple copy-and-run folder.
 
 ## Command line use cases
 
@@ -77,6 +77,22 @@ genome-lab.exe serve --port 8765
 
 Open `http://127.0.0.1:8765`, choose an analysis, type its arguments and read the result in the browser. Useful for technicians who do not use a terminal.
 
+### 7. Run the entire suite on sample data
+
+```bat
+genome-lab.exe demo --report demo-report.html
+```
+
+Runs all twenty analyses against the bundled examples and reports how many succeeded. This is the quickest way to check that an installation is complete.
+
+### 8. Save one result to a file
+
+```bat
+genome-lab.exe run gc-content sample.fasta --output gc.json
+```
+
+`--version` prints the installed version.
+
 ## Bundled analyses
 
 | Category | Tools |
@@ -118,7 +134,7 @@ CLI / web dashboard
   validation -> runner (timeout, subprocess, JSON parse)
         |
         v
-  bundled bin\*.exe  (twenty Go programs)
+  dist\bin\*.exe  (twenty Go programs, beside the application)
         |
         v
   JSON result -> CLI output / HTML report / dashboard table

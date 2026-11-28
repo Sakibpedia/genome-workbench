@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 
+from genomeworkbench.demo import demo
 from genomeworkbench.report import render, write_report
 from genomeworkbench.runner import Result, ValidationError, run, validate
 from genomeworkbench.tools import TOOLS, describe, executable
@@ -36,4 +37,11 @@ def test_html_report(tmp_path: Path):
     text = render(results)
     assert "gc-content" in text and "1 analyses, 1 successful" in text
     target = write_report(results, tmp_path / "report.html")
+    assert target.exists()
+
+
+def test_demo_runs_every_tool(tmp_path: Path):
+    results, target = demo(str(tmp_path / "demo.html"))
+    assert len(results) == 20
+    assert all(r.ok for r in results), [r.tool for r in results if not r.ok]
     assert target.exists()

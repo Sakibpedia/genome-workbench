@@ -31,6 +31,11 @@ TOOLS: dict[str, dict[str, object]] = {
 
 def bin_dir() -> Path:
     if getattr(sys, "frozen", False):
+        # Preferred: a slim exe with bin/ beside it in dist/.
+        beside = Path(sys.executable).resolve().parent / "bin"
+        if beside.exists():
+            return beside
+        # Fallback: a fully self-contained onefile bundle.
         return Path(getattr(sys, "_MEIPASS", "")) / "bin"
     return Path(__file__).resolve().parent.parent / "bin"
 
