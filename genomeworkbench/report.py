@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
+import csv
 import html
-import json
 from pathlib import Path
 
 from .runner import Result
@@ -41,4 +41,15 @@ def write_report(results: list[Result], path: str | Path) -> Path:
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(render(results), encoding="utf-8")
+    return target
+
+
+def write_csv(results: list[Result], path: str | Path) -> Path:
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with target.open("w", newline="", encoding="utf-8") as handle:
+        writer = csv.writer(handle)
+        writer.writerow(["tool", "ok", "seconds", "stdout", "stderr"])
+        for item in results:
+            writer.writerow([item.tool, item.ok, round(item.seconds, 3), item.stdout, item.stderr])
     return target

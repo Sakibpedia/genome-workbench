@@ -93,6 +93,39 @@ genome-lab.exe run gc-content sample.fasta --output gc.json
 
 `--version` prints the installed version.
 
+### 9. Compressed inputs
+
+```bat
+genome-lab.exe run gc-content sample.fasta.gz
+```
+
+`.gz` FASTA, FASTQ and VCF files are decompressed transparently into temporary files. The original filename is preserved in the audit trail.
+
+### 10. Reproducibility audit
+
+```bat
+genome-lab.exe run snv-effect cds.fasta 4 A --audit audit.jsonl
+```
+
+Each line records a UTC timestamp, tool, success flag, duration and the SHA-256 of every input file. This is essential when a result must be reproduced months later.
+
+### 11. CSV export
+
+```bat
+genome-lab.exe batch gc-content samples\*.fasta --csv summary.csv
+```
+
+Useful for importing results into a spreadsheet or LIMS.
+
+### 12. Analysis panels
+
+```bat
+genome-lab.exe profiles
+genome-lab.exe profile qc --report qc-panel.html
+```
+
+Panels (`qc`, `assembly`, `variant`, `engineering`, `evolution`) group related analyses into one workflow, similar to a small nf-core pipeline.
+
 ## Bundled analyses
 
 | Category | Tools |
@@ -124,6 +157,10 @@ CRISPR guide design cover:
 Demo animation: [assets/demo.mp4](assets/demo.mp4)
 
 All twenty cover images are in `assets/`.
+
+## Built from current professional needs
+
+Active projects in this space show where single-purpose tools fall short. `fastp` offers an all-in-one FASTQ preprocessor, `seqkit` provides a broad sequence toolkit, `Nextflow` supplies workflow orchestration and `GATK` handles production variant analysis. Recent issue threads in `vcftools` and `nf-core` still report compressed-input problems, and provenance is a recurring requirement in genomics data projects. Genome Lab answers those gaps directly: transparent gzip inputs, hash-based audit trails, CSV export and named analysis panels.
 
 ## Architecture
 

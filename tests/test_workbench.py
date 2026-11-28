@@ -2,8 +2,12 @@ from pathlib import Path
 
 import pytest
 
+import gzip
+
 from genomeworkbench.demo import demo
-from genomeworkbench.report import render, write_report
+from genomeworkbench.profiles import PROFILES, run_profile
+from genomeworkbench.provenance import append
+from genomeworkbench.report import render, write_csv, write_report
 from genomeworkbench.runner import Result, ValidationError, run, validate
 from genomeworkbench.tools import TOOLS, describe, executable
 
@@ -45,3 +49,29 @@ def test_demo_runs_every_tool(tmp_path: Path):
     assert len(results) == 20
     assert all(r.ok for r in results), [r.tool for r in results if not r.ok]
     assert target.exists()
+
+
+def test_gzip_input_is_decompressed(tmp_path: Path):
+    raw = tmp_path / "sample.fasta"
+    raw.write_text(">s\nAAGCCT\n", encoding="utf-8")
+    packed = tmp_path / "sample.fasta.gz"
+    with gzip.open(packed, "wb") as handle:
+        handle.write(raw.read_bytes())
+    result = run("gc-content", [str(packed)])
+    assert result.ok, result.stderr
+    assert result.data[0]["gc_percent"] == 50
+
+
+def test_audit_and_csv(tmp_path: Path):
+    results = [Result("gc-content", True, "x", stdout="ok")]
+    audit = append(results, tmp_path / "audit.jsonl", [])
+    assert "gc-content" in audit.read_text(encoding="utf-8")
+    csv_path = write_csv(results, tmp_path / "summary.csv")
+    assert "tool,ok,seconds,stdout,stderr" in csv_path.read_text(encoding="utf-8")
+
+
+def test_profiles(tmp_path: Path):
+    assert len(PROFILES) >= 5
+    from genomeworkbench.demo import examples_dir
+    results = run_profile("qc", examples_dir())
+    assert len(results) == 4 and all(r.ok for r in results)

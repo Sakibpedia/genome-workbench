@@ -1,11 +1,13 @@
-"""Execution engine with validation, timeouts and structured results."""
+"""Execution engine with validation, gzip handling, timeouts and structured results."""
 
 from __future__ import annotations
 
+import gzip
 import json
 import subprocess
+import tempfile
 import time
-from dataclasses import dataclass, asdict
+from dataclasses import asdict, dataclass
 from pathlib import Path
 
 from .tools import TOOLS, executable
@@ -37,7 +39,7 @@ def validate(tool: str, arguments: list[str]) -> list[str]:
         raise ValidationError(f"{tool} needs: {' '.join(TOOLS[tool]['args'])}")
     cleaned: list[str] = []
     for arg in arguments:
-        looks_like_path = arg.endswith((".fasta", ".fa", ".fna", ".fastq", ".vcf", ".txt")) or "/" in arg or "\\" in arg
+        looks_like_path = arg.endswith((".fasta", ".fa", ".fna", ".fastq", ".vcf", ".txt", ".gz")) or "/" in arg or "\\" in arg
         if looks_like_path:
             path = Path(arg)
             if not path.exists():
@@ -48,30 +50,44 @@ def validate(tool: str, arguments: list[str]) -> list[str]:
     return cleaned
 
 
+def prepare_inputs(arguments: list[str]) -> tuple[list[str], list[Path]]:
+    """Transparently decompress .gz inputs into temporary plain files."""
+    prepared: list[str] = []
+    temporary: list[Path] = []
+    for arg in arguments:
+        if not arg.endswith(".gz"):
+            prepared.append(arg)
+            continue
+        handle = tempfile.NamedTemporaryFile(delete=False, suffix=Path(arg).stem[:-3] or ".txt")
+        with gzip.open(arg, "rb") as source:
+            handle.write(source.read())
+        handle.close()
+        temporary.append(Path(handle.name))
+        prepared.append(handle.name)
+    return prepared, temporary
+
+
 def run(tool: str, arguments: list[str], timeout: int = 120) -> Result:
     args = validate(tool, arguments)
-    exe = executable(tool)
-    if not exe.exists():
-        return Result(tool, False, "", stderr=f"missing executable: {exe}")
-    command = [str(exe), *args]
-    started = time.time()
+    prepared, temporary = prepare_inputs(args)
     try:
-        proc = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
-    except subprocess.TimeoutExpired:
-        return Result(tool, False, " ".join(command), stderr="timeout", seconds=time.time() - started)
-    elapsed = time.time() - started
-    data = None
-    if proc.stdout.strip():
+        exe = executable(tool)
+        if not exe.exists():
+            return Result(tool, False, "", stderr=f"missing executable: {exe}")
+        command = [str(exe), *prepared]
+        started = time.time()
         try:
-            data = json.loads(proc.stdout)
-        except json.JSONDecodeError:
-            data = None
-    return Result(
-        tool,
-        proc.returncode == 0,
-        " ".join(command),
-        proc.stdout,
-        proc.stderr,
-        elapsed,
-        data,
-    )
+            proc = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
+        except subprocess.TimeoutExpired:
+            return Result(tool, False, " ".join(command), stderr="timeout", seconds=time.time() - started)
+        elapsed = time.time() - started
+        data = None
+        if proc.stdout.strip():
+            try:
+                data = json.loads(proc.stdout)
+            except json.JSONDecodeError:
+                data = None
+        return Result(tool, proc.returncode == 0, " ".join(command), proc.stdout, proc.stderr, elapsed, data)
+    finally:
+        for path in temporary:
+            path.unlink(missing_ok=True)
