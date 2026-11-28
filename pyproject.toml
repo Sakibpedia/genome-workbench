@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "genome-workbench"
+version = "1.0.0"
+description = "Integrated desktop workbench for genome analysis and genetic engineering"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.scripts]
+genome-lab = "genomeworkbench.cli:main"
+
+[tool.setuptools]
+packages = ["genomeworkbench"]

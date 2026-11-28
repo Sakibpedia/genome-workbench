@@ -1,0 +1,141 @@
+# Genome Lab
+
+**A complete, installable genome-analysis workbench for Windows.**
+
+Genome Lab is one application that brings together twenty purpose-built bioinformatics tools behind a single command line and a local web dashboard. It is not a collection of loose scripts: it has a unified interface, input validation, timeouts, structured JSON results, batch processing, HTML reporting, bundled executables, tests and documentation.
+
+Author and copyright: **S M Nazmuz Sakib** · sakibpedia@gmail.com · MIT licensed.
+
+## Why this exists
+
+The twenty individual repositories are deliberately small and auditable. That is good for learning and review, but inconvenient for real work. Genome Lab is the production-facing layer:
+
+- one installable Windows executable
+- one command (`genome-lab`) instead of twenty
+- batch mode over directories of FASTQ/FASTA files
+- a self-contained HTML report with status, timing and full output
+- a browser dashboard on `127.0.0.1` for interactive runs
+- no Python, Go or package manager needed at runtime
+
+## Install
+
+Download `dist/genome-lab.exe` from the Releases page, or build it yourself:
+
+```bat
+build.bat
+```
+
+The build bundles all twenty analysis executables and the image assets into one file using PyInstaller.
+
+## Command line use cases
+
+### 1. Discover what is available
+
+```bat
+genome-lab.exe list
+```
+
+### 2. Analyse one genome
+
+```bat
+genome-lab.exe run gc-content assembly.fasta
+```
+
+Returns structured JSON with the tool name, success flag, command, stdout, stderr, elapsed seconds and parsed data.
+
+### 3. Design a CRISPR experiment
+
+```bat
+genome-lab.exe run crispr-guide gene.fasta 20
+genome-lab.exe run primer-tm ATGCGCATGCGCATGC
+genome-lab.exe run plasmid-cuts plasmid.fasta EcoRI BamHI
+```
+
+Three analyses that would otherwise require three separate binaries now share one interface and one output format.
+
+### 4. Batch-process a directory
+
+```bat
+genome-lab.exe batch gc-content samples\*.fasta --report qc-report.html
+```
+
+Every file is processed independently. A missing or malformed file does not stop the batch. The HTML report records which runs succeeded, how long they took and what they produced.
+
+### 5. Annotate variants
+
+```bat
+genome-lab.exe run snv-effect cds.fasta 4 A
+genome-lab.exe run allele-frequency cohort.vcf
+genome-lab.exe run genome-diff reference.fasta sample.fasta
+```
+
+### 6. Interactive dashboard
+
+```bat
+genome-lab.exe serve --port 8765
+```
+
+Open `http://127.0.0.1:8765`, choose an analysis, type its arguments and read the result in the browser. Useful for technicians who do not use a terminal.
+
+## Bundled analyses
+
+| Category | Tools |
+|---|---|
+| Sequence composition | gc-content, fasta-stats, cpg-islands, genome-n50 |
+| Search and counting | kmer-counter, codon-usage, restriction-sites, genome-diff |
+| Genes and variants | orf-finder, protein-translate, snv-effect, allele-frequency |
+| Alignment and evolution | needleman-wunsch, smith-waterman, phylo-distance, haplotype-majority |
+| Engineering and QC | primer-tm, fastq-qc, crispr-guide, plasmid-cuts |
+
+Each tool has its own repository with a detailed use-case README, tests, a native executable and a cover image:
+
+- [gc-content](https://github.com/Sakibpedia/gc-content) · [fasta-stats](https://github.com/Sakibpedia/fasta-stats) · [kmer-counter](https://github.com/Sakibpedia/kmer-counter) · [codon-usage](https://github.com/Sakibpedia/codon-usage)
+- [orf-finder](https://github.com/Sakibpedia/orf-finder) · [protein-translate](https://github.com/Sakibpedia/protein-translate) · [fastq-qc](https://github.com/Sakibpedia/fastq-qc) · [primer-tm](https://github.com/Sakibpedia/primer-tm)
+- [restriction-sites](https://github.com/Sakibpedia/restriction-sites) · [genome-n50](https://github.com/Sakibpedia/genome-n50) · [needleman-wunsch](https://github.com/Sakibpedia/needleman-wunsch) · [smith-waterman](https://github.com/Sakibpedia/smith-waterman)
+- [cpg-islands](https://github.com/Sakibpedia/cpg-islands) · [snv-effect](https://github.com/Sakibpedia/snv-effect) · [phylo-distance](https://github.com/Sakibpedia/phylo-distance) · [crispr-guide](https://github.com/Sakibpedia/crispr-guide)
+- [haplotype-majority](https://github.com/Sakibpedia/haplotype-majority) · [plasmid-cuts](https://github.com/Sakibpedia/plasmid-cuts) · [allele-frequency](https://github.com/Sakibpedia/allele-frequency) · [genome-diff](https://github.com/Sakibpedia/genome-diff)
+
+## Screenshots and media
+
+GC analysis cover:
+
+![GC content](assets/gc-content.png)
+
+CRISPR guide design cover:
+
+![CRISPR guide](assets/crispr-guide.png)
+
+Demo animation: [assets/demo.mp4](assets/demo.mp4)
+
+All twenty cover images are in `assets/`.
+
+## Architecture
+
+```
+CLI / web dashboard
+        |
+        v
+  validation -> runner (timeout, subprocess, JSON parse)
+        |
+        v
+  bundled bin\*.exe  (twenty Go programs)
+        |
+        v
+  JSON result -> CLI output / HTML report / dashboard table
+```
+
+The Python layer contains no bioinformatics logic of its own. It validates inputs, runs the audited Go programs and presents results consistently. That keeps the scientific code small and the application layer easy to change.
+
+## Tests
+
+```bat
+python -m pytest -q
+```
+
+The suite checks the registry, validation, real execution of a bundled binary and HTML report generation.
+
+## Scope and safety
+
+These tools are analytical aids for sequences you are authorised to work with. They are not clinical decision software and do not replace validated pipelines for diagnostics or therapeutic design.
+
+MIT licensed.
