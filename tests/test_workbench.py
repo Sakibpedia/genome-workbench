@@ -69,6 +69,15 @@ def test_compressed_inputs_are_decompressed(tmp_path: Path, suffix, opener):
     assert result.data[0]["gc_percent"] == 50
 
 
+def test_truncated_compressed_input_reports_error(tmp_path: Path):
+    good = gzip.compress(b">s\nAAGCCT\n")
+    broken = tmp_path / "broken.fasta.gz"
+    broken.write_bytes(good[:-6])
+    result = run("gc-content", [str(broken)])
+    assert not result.ok
+    assert "compressed input" in result.stderr
+
+
 def test_mcp_protocol():
     init = mcp_handle({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}})
     assert init["result"]["serverInfo"]["name"] == "genome-lab"

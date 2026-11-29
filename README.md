@@ -101,7 +101,7 @@ genome-lab.exe run fasta-stats assembly.fasta.bz2
 genome-lab.exe run kmer-counter reads.fastq.xz 5 20
 ```
 
-`.gz`, `.bz2` and `.xz` FASTA, FASTQ and VCF files are decompressed transparently into temporary files. The original filename is preserved in the audit trail.
+`.gz`, `.bz2` and `.xz` FASTA, FASTQ and VCF files are decompressed transparently into temporary files. The original filename is preserved in the audit trail. Damaged or truncated compressed files now produce an explicit failed result with a clear message rather than a traceback or silently empty output (SeqKit issue #610).
 
 ### 10. Reproducibility audit
 

@@ -73,8 +73,9 @@ def prepare_inputs(arguments: list[str]) -> tuple[list[str], list[Path]]:
 
 def run(tool: str, arguments: list[str], timeout: int = 120) -> Result:
     args = validate(tool, arguments)
-    prepared, temporary = prepare_inputs(args)
+    temporary: list[Path] = []
     try:
+        prepared, temporary = prepare_inputs(args)
         exe = executable(tool)
         if not exe.exists():
             return Result(tool, False, "", stderr=f"missing executable: {exe}")
@@ -92,6 +93,8 @@ def run(tool: str, arguments: list[str], timeout: int = 120) -> Result:
             except json.JSONDecodeError:
                 data = None
         return Result(tool, proc.returncode == 0, " ".join(command), proc.stdout, proc.stderr, elapsed, data)
+    except (OSError, EOFError, ValueError) as exc:
+        return Result(tool, False, "", stderr=f"could not read compressed input: {exc}")
     finally:
         for path in temporary:
             path.unlink(missing_ok=True)
