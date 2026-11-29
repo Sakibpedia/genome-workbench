@@ -144,6 +144,14 @@ genome-lab.exe benchmark --repeats 3 --csv benchmark.csv
 
 Runs all twenty analyses repeatedly and writes mean, minimum and maximum seconds plus a success count. HTML reports now include an SVG timing chart, so a slow or failing tool is visible at a glance.
 
+### 16. Validate input before analysis
+
+```bat
+genome-lab.exe validate reads.fastq
+```
+
+Checks FASTA and FASTQ structure, including four-line FASTQ groups, `@`/`+` markers and sequence-versus-quality lengths. Errors are reported with line numbers and the command exits non-zero, following recurring fastp issue reports (#340, #516, #410).
+
 ### 15. Reproducible subsampling
 
 ```bat

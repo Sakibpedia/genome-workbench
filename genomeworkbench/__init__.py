@@ -3,6 +3,6 @@
 from .runner import Result, run
 from .tools import TOOLS, describe
 
-__version__ = "1.5.1"
+__version__ = "1.5.2"
 
 __all__ = ["Result", "TOOLS", "__version__", "describe", "run"]

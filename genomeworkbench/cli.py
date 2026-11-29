@@ -11,6 +11,7 @@ from .batch import batch_run
 from .benchmark import measure, write_benchmark
 from .mcp import serve as serve_mcp
 from .demo import demo, examples_dir
+from .formatcheck import validate as validate_format
 from .profiles import available as profiles_available
 from .profiles import run_profile
 from .provenance import append as append_audit
@@ -54,6 +55,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--report", default="profile-report.html")
     p.add_argument("--csv", help="also write a CSV summary")
     p.add_argument("--audit", help="append audit records to this JSONL file")
+
+    p = sub.add_parser("validate", help="check FASTA/FASTQ structure and report errors")
+    p.add_argument("file")
 
     p = sub.add_parser("sample", help="reproducibly subsample a FASTA or FASTQ file")
     p.add_argument("source")
@@ -121,6 +125,11 @@ def main() -> None:
             raise SystemExit(str(exc))
         finish(results, args, write_report(results, args.report))
         if any(not r.ok for r in results):
+            raise SystemExit(1)
+    elif args.command == "validate":
+        outcome = validate_format(args.file)
+        print(json.dumps(outcome, indent=2))
+        if not outcome["valid"]:
             raise SystemExit(1)
     elif args.command == "sample":
         try:

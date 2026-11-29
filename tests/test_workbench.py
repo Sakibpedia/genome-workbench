@@ -7,6 +7,7 @@ import gzip
 import lzma
 
 from genomeworkbench.benchmark import measure, write_benchmark
+from genomeworkbench.formatcheck import validate as validate_format
 from genomeworkbench.demo import demo
 from genomeworkbench.mcp import handle as mcp_handle
 from genomeworkbench.profiles import PROFILES, run_profile
@@ -67,6 +68,17 @@ def test_compressed_inputs_are_decompressed(tmp_path: Path, suffix, opener):
     result = run("gc-content", [str(packed)])
     assert result.ok, result.stderr
     assert result.data[0]["gc_percent"] == 50
+
+
+def test_format_validation_detects_length_mismatch(tmp_path: Path):
+    good = tmp_path / "good.fastq"
+    good.write_text("@r1\nACGT\n+\nIIII\n", encoding="utf-8")
+    assert validate_format(good)["valid"] is True
+    bad = tmp_path / "bad.fastq"
+    bad.write_text("@r1\nACGTAC\n+\nIIII\n", encoding="utf-8")
+    result = validate_format(bad)
+    assert result["valid"] is False
+    assert any("lengths differ" in error for error in result["errors"])
 
 
 def test_truncated_compressed_input_reports_error(tmp_path: Path):
