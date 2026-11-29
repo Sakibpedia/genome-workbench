@@ -6,7 +6,8 @@ Date: 2026-11-29. Sources are live project documentation and issue trackers, not
 
 | Project | What it establishes | Gap we addressed |
 |---|---|---|
-| [fastp](https://github.com/OpenGene/fastp) | All-in-one FASTQ QC, JSON + HTML reports, adapter detection, deduplication, batch mode | Our FASTQ tool reported only mean Phred; now it reports read-length distribution, read N50, Q20/Q30, GC, ambiguous bases and duplication |
+| [fastp](https://github.com/OpenGene/fastp) | All-in-one FASTQ QC, JSON + HTML reports, adapter detection, deduplication, batch mode | Our FASTQ tool reported only mean Phred; now it reports read-length distribution, read N50, Q20/Q30, GC, ambiguous bases, duplication and adapter-content candidates |
+| fastp issues [#728](https://github.com/OpenGene/fastp/issues/728) and [#673](https://github.com/OpenGene/fastp/issues/673) (2026) | Adapter detection remains an active, difficult problem; ab-initio signals matter when adapters are unknown | Added `adapter_signal` plus the five most frequent 3' 12-mers with per-read percentages, so a contamination signal is visible before trimming decisions |
 | [fastplong](https://github.com/OpenGene/fastplong) | Long-read QC: read-length distribution, cumulative yield, GC and mean-quality distributions, ONT run summaries | Added long-read-aware metrics to `fastq-qc` and an SVG timing chart in reports |
 | [seqkit](https://github.com/shenwei356/seqkit) | 39 subcommands, gzip/xz/zstd/bzip2/lz4, reproducible sampling, `stats` with N50/Q20/Q30, `sum` checksums | Added `.gz`, `.bz2`, `.xz` input support, audit hashes, and a repeat-run benchmark command |
 | [nf-core](https://nf-co.re/docs/usage/introduction/) | Standardised, modular, reproducible pipelines with shared configs and peer review | Added named analysis panels and provenance logs; benchmark provides repeatability evidence |

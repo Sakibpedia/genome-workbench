@@ -114,3 +114,5 @@ def test_fastq_long_read_metrics(tmp_path: Path):
     assert result.data["read_n50"] == 6
     assert result.data["duplicate_reads"] == 1
     assert result.data["q20_percent"] > 0
+    assert result.data["adapter_signal"] is True
+    assert result.data["adapter_candidates"][0]["count"] == 2

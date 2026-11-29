@@ -146,7 +146,7 @@ Runs all twenty analyses repeatedly and writes mean, minimum and maximum seconds
 
 ### Long-read-aware FASTQ QC
 
-`fastq-qc` now reports read-length distribution, read N50, Q20/Q30 percentages, GC content, ambiguous bases and an estimated duplication rate, following the metric set used by `fastplong` and `seqkit stats`. The full rationale is in [RESEARCH.md](RESEARCH.md).
+`fastq-qc` now reports read-length distribution, read N50, Q20/Q30 percentages, GC content, ambiguous bases, an estimated duplication rate, and an **adapter signal** with the five most frequent 3' 12-mers. The adapter signal follows active 2026 fastp issue reports (#728, #673) about the difficulty of adapter detection. The full rationale is in [RESEARCH.md](RESEARCH.md).
 
 Example request:
 
