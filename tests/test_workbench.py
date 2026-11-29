@@ -12,6 +12,8 @@ from genomeworkbench.mcp import handle as mcp_handle
 from genomeworkbench.profiles import PROFILES, run_profile
 from genomeworkbench.provenance import append
 from genomeworkbench.report import render, write_csv, write_report
+from genomeworkbench.sampling import records as read_records
+from genomeworkbench.sampling import sample as subsample
 from genomeworkbench.runner import Result, ValidationError, run, validate
 from genomeworkbench.tools import TOOLS, describe, executable
 
@@ -103,6 +105,20 @@ def test_benchmark(tmp_path: Path):
     assert all(r["successes"] == 1 for r in rows)
     target = write_benchmark(rows, tmp_path / "bench.csv")
     assert "mean_seconds" in target.read_text(encoding="utf-8")
+
+
+def test_seeded_subsampling_is_deterministic(tmp_path: Path):
+    source = tmp_path / "reads.fastq"
+    source.write_text(
+        "".join(f"@r{i}\nACGTACGTAC\n+\nIIIIIIIIII\n" for i in range(20)),
+        encoding="utf-8",
+    )
+    first = subsample(source, tmp_path / "a.fastq", seed=42, number=5)
+    second = subsample(source, tmp_path / "b.fastq", seed=42, number=5)
+    assert first["selected_records"] == 5
+    assert (tmp_path / "a.fastq").read_text() == (tmp_path / "b.fastq").read_text()
+    assert len(read_records(tmp_path / "a.fastq")) == 5
+    assert subsample(source, tmp_path / "c.fastq", seed=7, fraction=0.25)["selected_records"] >= 0
 
 
 def test_fastq_long_read_metrics(tmp_path: Path):

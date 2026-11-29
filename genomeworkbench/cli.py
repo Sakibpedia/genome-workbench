@@ -16,6 +16,7 @@ from .profiles import run_profile
 from .provenance import append as append_audit
 from .report import write_csv, write_report
 from .runner import ValidationError, run
+from .sampling import sample as sample_records
 from .tools import TOOLS, describe
 from .web import serve
 
@@ -53,6 +54,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--report", default="profile-report.html")
     p.add_argument("--csv", help="also write a CSV summary")
     p.add_argument("--audit", help="append audit records to this JSONL file")
+
+    p = sub.add_parser("sample", help="reproducibly subsample a FASTA or FASTQ file")
+    p.add_argument("source")
+    p.add_argument("output")
+    p.add_argument("--seed", type=int, default=1)
+    group = p.add_mutually_exclusive_group(required=True)
+    group.add_argument("--number", type=int)
+    group.add_argument("--fraction", type=float)
 
     p = sub.add_parser("benchmark", help="repeat every analysis and report timing statistics")
     p.add_argument("--repeats", type=int, default=3)
@@ -113,6 +122,12 @@ def main() -> None:
         finish(results, args, write_report(results, args.report))
         if any(not r.ok for r in results):
             raise SystemExit(1)
+    elif args.command == "sample":
+        try:
+            outcome = sample_records(args.source, args.output, args.seed, args.number, args.fraction)
+        except ValueError as exc:
+            raise SystemExit(f"error: {exc}")
+        print(json.dumps(outcome, indent=2))
     elif args.command == "benchmark":
         rows = measure(args.repeats)
         target = write_benchmark(rows, args.csv)

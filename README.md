@@ -144,6 +144,15 @@ genome-lab.exe benchmark --repeats 3 --csv benchmark.csv
 
 Runs all twenty analyses repeatedly and writes mean, minimum and maximum seconds plus a success count. HTML reports now include an SVG timing chart, so a slow or failing tool is visible at a glance.
 
+### 15. Reproducible subsampling
+
+```bat
+genome-lab.exe sample reads.fastq subset.fastq --seed 42 --number 1000
+genome-lab.exe sample assembly.fasta subset.fasta --seed 42 --fraction 0.25
+```
+
+FASTA and FASTQ records (plain, `.gz`, `.bz2`, `.xz`) are sampled with an explicit seed. Exactly one of `--number` or `--fraction` is required, so the semantics cannot be ambiguous. The same seed and input always produce the same output. This responds to current SeqKit issue reports about sampling determinism and documentation.
+
 ### Long-read-aware FASTQ QC
 
 `fastq-qc` now reports read-length distribution, read N50, Q20/Q30 percentages, GC content, ambiguous bases, an estimated duplication rate, and an **adapter signal** with the five most frequent 3' 12-mers. The adapter signal follows active 2026 fastp issue reports (#728, #673) about the difficulty of adapter detection. The full rationale is in [RESEARCH.md](RESEARCH.md).
