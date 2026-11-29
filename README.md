@@ -136,6 +136,18 @@ genome-lab.exe mcp
 
 Speaks line-delimited JSON-RPC 2.0 over stdio: `initialize`, `ping`, `tools/list` and `tools/call`. All twenty analyses are exposed as tools with an `args` array, so an AI assistant can discover and run them without learning the CLI. This follows the current wave of genomics MCP servers used to connect sequence analysis to research agents.
 
+### 14. Benchmark every analysis
+
+```bat
+genome-lab.exe benchmark --repeats 3 --csv benchmark.csv
+```
+
+Runs all twenty analyses repeatedly and writes mean, minimum and maximum seconds plus a success count. HTML reports now include an SVG timing chart, so a slow or failing tool is visible at a glance.
+
+### Long-read-aware FASTQ QC
+
+`fastq-qc` now reports read-length distribution, read N50, Q20/Q30 percentages, GC content, ambiguous bases and an estimated duplication rate, following the metric set used by `fastplong` and `seqkit stats`. The full rationale is in [RESEARCH.md](RESEARCH.md).
+
 Example request:
 
 ```json

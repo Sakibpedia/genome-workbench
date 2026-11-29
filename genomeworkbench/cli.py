@@ -8,6 +8,7 @@ from pathlib import Path
 
 from . import __version__
 from .batch import batch_run
+from .benchmark import measure, write_benchmark
 from .mcp import serve as serve_mcp
 from .demo import demo, examples_dir
 from .profiles import available as profiles_available
@@ -52,6 +53,10 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--report", default="profile-report.html")
     p.add_argument("--csv", help="also write a CSV summary")
     p.add_argument("--audit", help="append audit records to this JSONL file")
+
+    p = sub.add_parser("benchmark", help="repeat every analysis and report timing statistics")
+    p.add_argument("--repeats", type=int, default=3)
+    p.add_argument("--csv", default="benchmark.csv")
 
     p = sub.add_parser("serve", help="start the local web dashboard")
     p.add_argument("--port", type=int, default=8765)
@@ -108,6 +113,11 @@ def main() -> None:
         finish(results, args, write_report(results, args.report))
         if any(not r.ok for r in results):
             raise SystemExit(1)
+    elif args.command == "benchmark":
+        rows = measure(args.repeats)
+        target = write_benchmark(rows, args.csv)
+        print(f"benchmark: {target.resolve()}")
+        print(f"tools: {len(rows)}, all successful: {all(r['successes'] == args.repeats for r in rows)}")
     elif args.command == "serve":
         serve(args.port)
     elif args.command == "mcp":

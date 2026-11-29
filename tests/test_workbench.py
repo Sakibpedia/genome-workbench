@@ -6,6 +6,7 @@ import bz2
 import gzip
 import lzma
 
+from genomeworkbench.benchmark import measure, write_benchmark
 from genomeworkbench.demo import demo
 from genomeworkbench.mcp import handle as mcp_handle
 from genomeworkbench.profiles import PROFILES, run_profile
@@ -88,3 +89,28 @@ def test_profiles(tmp_path: Path):
     from genomeworkbench.demo import examples_dir
     results = run_profile("qc", examples_dir())
     assert len(results) == 4 and all(r.ok for r in results)
+
+
+def test_report_contains_svg_chart(tmp_path: Path):
+    results = [Result("gc-content", True, "x", stdout="ok", seconds=0.25)]
+    text = render(results)
+    assert "<svg" in text and "Timing overview" in text
+
+
+def test_benchmark(tmp_path: Path):
+    rows = measure(repeats=1)
+    assert len(rows) == 20
+    assert all(r["successes"] == 1 for r in rows)
+    target = write_benchmark(rows, tmp_path / "bench.csv")
+    assert "mean_seconds" in target.read_text(encoding="utf-8")
+
+
+def test_fastq_long_read_metrics(tmp_path: Path):
+    fastq = tmp_path / "reads.fastq"
+    fastq.write_text("@r1\nAAGCCT\n+\nIIIIII\n@r2\nAAGCCT\n+\nFFFFFF\n", encoding="utf-8")
+    result = run("fastq-qc", [str(fastq)])
+    assert result.ok, result.stderr
+    assert result.data["records"] == 2
+    assert result.data["read_n50"] == 6
+    assert result.data["duplicate_reads"] == 1
+    assert result.data["q20_percent"] > 0

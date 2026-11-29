@@ -9,6 +9,28 @@ from pathlib import Path
 from .runner import Result
 
 
+def _timing_chart(results: list[Result]) -> str:
+    if not results:
+        return ""
+    width, height, bar_width = 720, 160, 30
+    maximum = max(r.seconds for r in results) or 1.0
+    bars = []
+    for i, item in enumerate(results):
+        bar_height = max(2, int(item.seconds / maximum * 110))
+        x = 10 + i * bar_width
+        colour = "#80cbc4" if item.ok else "#ff8a80"
+        bars.append(
+            f"<rect x='{x}' y='{130 - bar_height}' width='{bar_width - 6}' height='{bar_height}' fill='{colour}'/>"
+            f"<text x='{x}' y='148' fill='#78909c' font-size='9'>{html.escape(item.tool[:7])}</text>"
+        )
+    return (
+        f"<h2>Timing overview</h2><svg width='{width}' height='{height}' viewBox='0 0 {width} {height}'>"
+        f"<line x1='0' y1='130' x2='{width}' y2='130' stroke='#37474f'/>"
+        + "".join(bars)
+        + "</svg>"
+    )
+
+
 def render(results: list[Result], title: str = "Genome Lab report") -> str:
     rows = []
     for item in results:
@@ -32,6 +54,7 @@ pre{{white-space:pre-wrap;font:12px ui-monospace;color:#a8d8e8}}
 </style></head><body>
 <h1>{html.escape(title)}</h1>
 <p>{len(results)} analyses, {sum(r.ok for r in results)} successful.</p>
+{_timing_chart(results)}
 <table><thead><tr><th>Tool</th><th>Status</th><th>Seconds</th><th>Output</th><th>Errors</th></tr></thead>
 <tbody>{''.join(rows)}</tbody></table>
 </body></html>"""

@@ -1,0 +1,534 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Genome Lab report</title>
+<style>
+body{font:14px system-ui;background:#0b1220;color:#e6eef7;margin:2rem}
+table{border-collapse:collapse;width:100%} th,td{border:1px solid #37474f;padding:.5rem;vertical-align:top}
+pre{white-space:pre-wrap;font:12px ui-monospace;color:#a8d8e8}
+.ok{color:#80cbc4} .failed{color:#ff8a80}
+</style></head><body>
+<h1>Genome Lab report</h1>
+<p>20 analyses, 20 successful.</p>
+<table><thead><tr><th>Tool</th><th>Status</th><th>Seconds</th><th>Output</th><th>Errors</th></tr></thead>
+<tbody><tr><td>gc-content</td><td class='ok'>ok</td><td>0.37</td><td><pre>[
+  {
+    &quot;id&quot;: &quot;sample&quot;,
+    &quot;length&quot;: 300,
+    &quot;gc_percent&quot;: 50.666666666666664,
+    &quot;at_percent&quot;: 49.333333333333336,
+    &quot;ambiguous&quot;: 0
+  }
+]
+</pre></td><td><pre></pre></td></tr><tr><td>fasta-stats</td><td class='ok'>ok</td><td>0.10</td><td><pre>{
+  &quot;per_record&quot;: [
+    {
+      &quot;id&quot;: &quot;sample&quot;,
+      &quot;length&quot;: 300,
+      &quot;n_count&quot;: 0
+    }
+  ],
+  &quot;records&quot;: 1,
+  &quot;total_bases&quot;: 300
+}
+</pre></td><td><pre></pre></td></tr><tr><td>kmer-counter</td><td class='ok'>ok</td><td>0.28</td><td><pre>[
+  {
+    &quot;kmer&quot;: &quot;CGC&quot;,
+    &quot;count&quot;: 17
+  },
+  {
+    &quot;kmer&quot;: &quot;GAC&quot;,
+    &quot;count&quot;: 15
+  },
+  {
+    &quot;kmer&quot;: &quot;ACG&quot;,
+    &quot;count&quot;: 15
+  },
+  {
+    &quot;kmer&quot;: &quot;GCC&quot;,
+    &quot;count&quot;: 13
+  },
+  {
+    &quot;kmer&quot;: &quot;CAA&quot;,
+    &quot;count&quot;: 12
+  }
+]
+</pre></td><td><pre></pre></td></tr><tr><td>codon-usage</td><td class='ok'>ok</td><td>0.15</td><td><pre>AAA	1.000
+AAC	0.889
+AAG	1.000
+AAT	1.111
+ACA	1.000
+ACC	1.167
+ACG	1.167
+ACT	0.667
+AGA	0.686
+AGC	0.783
+AGG	0.857
+AGT	0.783
+ATA	2.100
+ATC	0.600
+ATG	1.000
+ATT	0.300
+CAA	1.429
+CAC	1.000
+CAG	0.571
+CAT	1.000
+CCA	0.842
+CCC	0.632
+CCG	1.053
+CCT	1.474
+CGA	1.200
+CGC	1.371
+CGG	0.514
+CGT	1.371
+CTA	1.500
+CTC	1.250
+CTG	0.750
+CTT	1.250
+GAA	1.333
+GAC	1.667
+GAG	0.667
+GAT	0.333
+GCA	0.909
+GCC	0.909
+GCG	1.636
+GCT	0.545
+GGA	0.727
+GGC	2.909
+GGG	0.364
+GGT	0.000
+GTA	0.250
+GTC	1.250
+GTG	1.500
+GTT	1.000
+TAA	1.000
+TAC	1.143
+TAG	0.667
+TAT	0.857
+TCA	0.783
+TCC	1.043
+TCG	1.304
+TCT	1.304
+TGA	1.333
+TGC	0.750
+TGG	1.000
+TGT	1.250
+TTA	0.750
+TTC	1.429
+TTG	0.500
+TTT	0.571
+</pre></td><td><pre></pre></td></tr><tr><td>orf-finder</td><td class='ok'>ok</td><td>0.19</td><td><pre>[
+  {
+    &quot;frame&quot;: 1,
+    &quot;start&quot;: 184,
+    &quot;end&quot;: 198,
+    &quot;amino_acids&quot;: 5,
+    &quot;protein&quot;: &quot;MTLSS&quot;
+  },
+  {
+    &quot;frame&quot;: 1,
+    &quot;start&quot;: 214,
+    &quot;end&quot;: 252,
+    &quot;amino_acids&quot;: 13,
+    &quot;protein&quot;: &quot;MCSARINNYNGAS&quot;
+  },
+  {
+    &quot;frame&quot;: 2,
+    &quot;start&quot;: 50,
+    &quot;end&quot;: 91,
+    &quot;amino_acids&quot;: 14,
+    &quot;protein&quot;: &quot;MCGDPCDSDAFAVA&quot;
+  },
+  {
+    &quot;frame&quot;: 2,
+    &quot;start&quot;: 176,
+    &quot;end&quot;: 184,
+    &quot;amino_acids&quot;: 3,
+    &quot;protein&quot;: &quot;MFK&quot;
+  },
+  {
+    &quot;frame&quot;: 2,
+    &quot;start&quot;: 242,
+    &quot;end&quot;: 256,
+    &quot;amino_acids&quot;: 5,
+    &quot;protein&quot;: &quot;MARRE&quot;
+  },
+  {
+    &quot;frame&quot;: 3,
+    &quot;start&quot;: 99,
+    &quot;end&quot;: 284,
+    &quot;amino_acids&quot;: 62,
+    &quot;protein&quot;: &quot;MNSSLAAAVRHNTSSVLPDQTRRPLQCLNDPLVIGSFYYVFRKNQQLQWRVVNNATAETNGA&quot;
+  }
+]
+</pre></td><td><pre></pre></td></tr><tr><td>protein-translate</td><td class='ok'>ok</td><td>0.31</td><td><pre>{
+  &quot;+1&quot;: &quot;KPNKPL*LAE*GYRQRHVRRPLRQ*RFRRCLNL*IRV*QPQ*GTIPRPCYQTKQDVLFNV*MTLSS*DPSTMCSARINNYNGAS*ITRRLRRTARE*GA*&quot;,
+  &quot;+2&quot;: &quot;SPINHSDWPNRDIGNDMCGDPCDSDAFAVA*TYEFESSSRSKAQYLVRVTRPNKTSSSMFK*PSRHRILLLCVPQESTTTMARRE*RDG*DERRVNEAL&quot;,
+  &quot;+3&quot;: &quot;AQ*TTLTGRIGI*ATTCAATLATVTLSPLPKPMNSSLAAAVRHNTSSVLPDQTRRPLQCLNDPLVIGSFYYVFRKNQQLQWRVVNNATAETNGA*MRRL&quot;,
+  &quot;-1&quot;: &quot;LSASFTRRSSQPSRYSRRAIVVVDSCGTHSRRIL*REGHLNIEEDVLFGLVTRTRYCALLRLLDSNS*V*ATAKASLSQGSPHMSLPISLFGQSEWFIGL&quot;,
+  &quot;-2&quot;: &quot;*APHSRAVRLSRRVIHDAPL*LLILAEHIVEGSYDERVI*TLKRTSCLVW*HGRGIVPYCGC*TRIHRFRQRRKRHCRKGRRTCRCLYPYSASQSGLLG&quot;,
+  &quot;-3&quot;: &quot;KRLIHAPFVSAVALFTTRHCSC*FLRNT**KDPMTRGSFKH*RGRLVWSGNTDEVLCLTAAARLEFIGLGNGESVTVARVAAHVVAYIPIRPVRVVYWA&quot;
+}
+</pre></td><td><pre></pre></td></tr><tr><td>fastq-qc</td><td class='ok'>ok</td><td>0.48</td><td><pre>{
+  &quot;records&quot;: 1,
+  &quot;mean_phred&quot;: 40,
+  &quot;min_phred&quot;: 40,
+  &quot;bases_below_q20&quot;: 0
+}
+</pre></td><td><pre></pre></td></tr><tr><td>primer-tm</td><td class='ok'>ok</td><td>0.34</td><td><pre>{
+  &quot;gc_clamp&quot;: true,
+  &quot;gc_percent&quot;: 62.5,
+  &quot;hairpin_risk&quot;: true,
+  &quot;length&quot;: 16,
+  &quot;sequence&quot;: &quot;ATGCGCATGCGCATGC&quot;,
+  &quot;tm_c&quot;: 48.500000000000014
+}
+</pre></td><td><pre></pre></td></tr><tr><td>restriction-sites</td><td class='ok'>ok</td><td>0.36</td><td><pre>[
+  {
+    &quot;enzyme&quot;: &quot;EcoRI&quot;,
+    &quot;motif&quot;: &quot;GAATTC&quot;,
+    &quot;start&quot;: 101,
+    &quot;strand&quot;: &quot;+&quot;
+  },
+  {
+    &quot;enzyme&quot;: &quot;EcoRI&quot;,
+    &quot;motif&quot;: &quot;GAATTC&quot;,
+    &quot;start&quot;: 101,
+    &quot;strand&quot;: &quot;-&quot;
+  },
+  {
+    &quot;enzyme&quot;: &quot;BamHI&quot;,
+    &quot;motif&quot;: &quot;GGATCC&quot;,
+    &quot;start&quot;: 201,
+    &quot;strand&quot;: &quot;+&quot;
+  },
+  {
+    &quot;enzyme&quot;: &quot;BamHI&quot;,
+    &quot;motif&quot;: &quot;GGATCC&quot;,
+    &quot;start&quot;: 201,
+    &quot;strand&quot;: &quot;-&quot;
+  }
+]
+</pre></td><td><pre></pre></td></tr><tr><td>genome-n50</td><td class='ok'>ok</td><td>0.41</td><td><pre>{
+  &quot;contigs&quot;: 1,
+  &quot;total_bases&quot;: 300,
+  &quot;n50&quot;: 300,
+  &quot;l50&quot;: 1,
+  &quot;longest&quot;: 300
+}
+</pre></td><td><pre></pre></td></tr><tr><td>needleman-wunsch</td><td class='ok'>ok</td><td>0.47</td><td><pre>{
+  &quot;score&quot;: 594,
+  &quot;aligned_a&quot;: &quot;AAGCCCAATAAACCACTCTGACTGGCCGAATAGGGATATAGGCAACGACATGTGCGGCGACCCTTGCGACAGTGACGCTTTCGCCGTTGCCTAAACCTATGAATTCGAGTCTAGCAGCCGCAGTAAGGCACAATACCTCGTCCGTGTTACCAGACCAAACAAGACGTCCTCTTCAATGTTTAAATGACCCTCTCGTCATAGGATCCTTCTACTATGTGTTCCGCAAGAATCAACAACTACAATGGCGCGTCGTGAATAACGCGACGGCTGAGACGAACGGCGCGTGAATGAGGCGCTTAA&quot;,
+  &quot;aligned_b&quot;: &quot;AAGCCCAATAAACCACTCTGACTGGCCGAATAGGGATATAGGCAACGACAAGTGCGGCGACCCTTGCGACAGTGACGCTTTCGCCGTTGCCTAAACCTATGAATTCGAGTCTAGCAGCCGCAGTAAGGCACAATACCTCGTCCGTGTTACGAGACCAAACAAGACGTCCTCTTCAATGTTTAAATGACCCTCTCGTCATAGGATCCTTCTACTATGTGTTCCGCAAGAATCAACAACTACAATGGCGCGTCGTGAATAACGCGACGGCTGAGACGAACGGCGCGTGAATGAGGCGCTTAA&quot;
+}
+</pre></td><td><pre></pre></td></tr><tr><td>smith-waterman</td><td class='ok'>ok</td><td>0.26</td><td><pre>{
+  &quot;score&quot;: 594,
+  &quot;aligned_a&quot;: &quot;AAGCCCAATAAACCACTCTGACTGGCCGAATAGGGATATAGGCAACGACATGTGCGGCGACCCTTGCGACAGTGACGCTTTCGCCGTTGCCTAAACCTATGAATTCGAGTCTAGCAGCCGCAGTAAGGCACAATACCTCGTCCGTGTTACCAGACCAAACAAGACGTCCTCTTCAATGTTTAAATGACCCTCTCGTCATAGGATCCTTCTACTATGTGTTCCGCAAGAATCAACAACTACAATGGCGCGTCGTGAATAACGCGACGGCTGAGACGAACGGCGCGTGAATGAGGCGCTTAA&quot;,
+  &quot;aligned_b&quot;: &quot;AAGCCCAATAAACCACTCTGACTGGCCGAATAGGGATATAGGCAACGACAAGTGCGGCGACCCTTGCGACAGTGACGCTTTCGCCGTTGCCTAAACCTATGAATTCGAGTCTAGCAGCCGCAGTAAGGCACAATACCTCGTCCGTGTTACGAGACCAAACAAGACGTCCTCTTCAATGTTTAAATGACCCTCTCGTCATAGGATCCTTCTACTATGTGTTCCGCAAGAATCAACAACTACAATGGCGCGTCGTGAATAACGCGACGGCTGAGACGAACGGCGCGTGAATGAGGCGCTTAA&quot;,
+  &quot;start_a&quot;: 0
+}
+</pre></td><td><pre></pre></td></tr><tr><td>cpg-islands</td><td class='ok'>ok</td><td>0.32</td><td><pre>[
+  {
+    &quot;start&quot;: 1,
+    &quot;end&quot;: 200,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 2,
+    &quot;end&quot;: 201,
+    &quot;gc_percent&quot;: 50.5,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 3,
+    &quot;end&quot;: 202,
+    &quot;gc_percent&quot;: 51,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 4,
+    &quot;end&quot;: 203,
+    &quot;gc_percent&quot;: 50.5,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 5,
+    &quot;end&quot;: 204,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 6,
+    &quot;end&quot;: 205,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 7,
+    &quot;end&quot;: 206,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 8,
+    &quot;end&quot;: 207,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 9,
+    &quot;end&quot;: 208,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 10,
+    &quot;end&quot;: 209,
+    &quot;gc_percent&quot;: 50.5,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 11,
+    &quot;end&quot;: 210,
+    &quot;gc_percent&quot;: 50.5,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 12,
+    &quot;end&quot;: 211,
+    &quot;gc_percent&quot;: 50.5,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 13,
+    &quot;end&quot;: 212,
+    &quot;gc_percent&quot;: 51,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 14,
+    &quot;end&quot;: 213,
+    &quot;gc_percent&quot;: 50.5,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 15,
+    &quot;end&quot;: 214,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 16,
+    &quot;end&quot;: 215,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 17,
+    &quot;end&quot;: 216,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 18,
+    &quot;end&quot;: 217,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 19,
+    &quot;end&quot;: 218,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 20,
+    &quot;end&quot;: 219,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 22,
+    &quot;end&quot;: 221,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 23,
+    &quot;end&quot;: 222,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.12
+  },
+  {
+    &quot;start&quot;: 24,
+    &quot;end&quot;: 223,
+    &quot;gc_percent&quot;: 50.5,
+    &quot;cpg_obs_exp&quot;: 1.2
+  },
+  {
+    &quot;start&quot;: 25,
+    &quot;end&quot;: 224,
+    &quot;gc_percent&quot;: 50.5,
+    &quot;cpg_obs_exp&quot;: 1.2
+  },
+  {
+    &quot;start&quot;: 26,
+    &quot;end&quot;: 225,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.2
+  },
+  {
+    &quot;start&quot;: 52,
+    &quot;end&quot;: 251,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.2
+  },
+  {
+    &quot;start&quot;: 53,
+    &quot;end&quot;: 252,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.28
+  },
+  {
+    &quot;start&quot;: 54,
+    &quot;end&quot;: 253,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.28
+  },
+  {
+    &quot;start&quot;: 55,
+    &quot;end&quot;: 254,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.28
+  },
+  {
+    &quot;start&quot;: 96,
+    &quot;end&quot;: 295,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.44
+  },
+  {
+    &quot;start&quot;: 97,
+    &quot;end&quot;: 296,
+    &quot;gc_percent&quot;: 50,
+    &quot;cpg_obs_exp&quot;: 1.44
+  }
+]
+</pre></td><td><pre></pre></td></tr><tr><td>snv-effect</td><td class='ok'>ok</td><td>0.15</td><td><pre>{
+  &quot;aa_after&quot;: &quot;T&quot;,
+  &quot;aa_before&quot;: &quot;P&quot;,
+  &quot;codon_after&quot;: &quot;ACC&quot;,
+  &quot;codon_before&quot;: &quot;CCC&quot;,
+  &quot;effect&quot;: &quot;missense&quot;
+}
+</pre></td><td><pre></pre></td></tr><tr><td>phylo-distance</td><td class='ok'>ok</td><td>0.29</td><td><pre>{
+  &quot;jukes_cantor&quot;: 0.006696473058225989,
+  &quot;p_distance&quot;: 0.006666666666666667
+}
+</pre></td><td><pre></pre></td></tr><tr><td>crispr-guide</td><td class='ok'>ok</td><td>0.20</td><td><pre>[
+  {
+    &quot;start&quot;: 3,
+    &quot;guide&quot;: &quot;GCCCAATAAACCACTCTGAC&quot;,
+    &quot;pam&quot;: &quot;TGG&quot;,
+    &quot;gc_percent&quot;: 50
+  },
+  {
+    &quot;start&quot;: 12,
+    &quot;guide&quot;: &quot;ACCACTCTGACTGGCCGAAT&quot;,
+    &quot;pam&quot;: &quot;AGG&quot;,
+    &quot;gc_percent&quot;: 55
+  },
+  {
+    &quot;start&quot;: 13,
+    &quot;guide&quot;: &quot;CCACTCTGACTGGCCGAATA&quot;,
+    &quot;pam&quot;: &quot;GGG&quot;,
+    &quot;gc_percent&quot;: 55
+  },
+  {
+    &quot;start&quot;: 20,
+    &quot;guide&quot;: &quot;GACTGGCCGAATAGGGATAT&quot;,
+    &quot;pam&quot;: &quot;AGG&quot;,
+    &quot;gc_percent&quot;: 50
+  },
+  {
+    &quot;start&quot;: 35,
+    &quot;guide&quot;: &quot;GATATAGGCAACGACATGTG&quot;,
+    &quot;pam&quot;: &quot;CGG&quot;,
+    &quot;gc_percent&quot;: 45
+  },
+  {
+    &quot;start&quot;: 106,
+    &quot;guide&quot;: &quot;CGAGTCTAGCAGCCGCAGTA&quot;,
+    &quot;pam&quot;: &quot;AGG&quot;,
+    &quot;gc_percent&quot;: 60
+  },
+  {
+    &quot;start&quot;: 180,
+    &quot;guide&quot;: &quot;TTAAATGACCCTCTCGTCAT&quot;,
+    &quot;pam&quot;: &quot;AGG&quot;,
+    &quot;gc_percent&quot;: 40
+  },
+  {
+    &quot;start&quot;: 223,
+    &quot;guide&quot;: &quot;GCAAGAATCAACAACTACAA&quot;,
+    &quot;pam&quot;: &quot;TGG&quot;,
+    &quot;gc_percent&quot;: 35
+  },
+  {
+    &quot;start&quot;: 245,
+    &quot;guide&quot;: &quot;GCGCGTCGTGAATAACGCGA&quot;,
+    &quot;pam&quot;: &quot;CGG&quot;,
+    &quot;gc_percent&quot;: 60
+  },
+  {
+    &quot;start&quot;: 258,
+    &quot;guide&quot;: &quot;AACGCGACGGCTGAGACGAA&quot;,
+    &quot;pam&quot;: &quot;CGG&quot;,
+    &quot;gc_percent&quot;: 60
+  },
+  {
+    &quot;start&quot;: 271,
+    &quot;guide&quot;: &quot;AGACGAACGGCGCGTGAATG&quot;,
+    &quot;pam&quot;: &quot;AGG&quot;,
+    &quot;gc_percent&quot;: 60
+  }
+]
+</pre></td><td><pre></pre></td></tr><tr><td>haplotype-majority</td><td class='ok'>ok</td><td>0.20</td><td><pre>{
+  &quot;id&quot;: &quot;consensus&quot;,
+  &quot;sequence&quot;: &quot;AAGCCCAATAAACCACTCTGACTGGCCGAATAGGGATATAGGCAACGACATGTGCGGCGACCCTTGCGACAGTGACGCTTTCGCCGTTGCCTAAACCTATGAATTCGAGTCTAGCAGCCG&quot;
+}
+</pre></td><td><pre></pre></td></tr><tr><td>plasmid-cuts</td><td class='ok'>ok</td><td>0.24</td><td><pre>[
+  {
+    &quot;enzyme&quot;: &quot;EcoRI&quot;,
+    &quot;size&quot;: 100,
+    &quot;start&quot;: 101
+  },
+  {
+    &quot;enzyme&quot;: &quot;BamHI&quot;,
+    &quot;size&quot;: 200,
+    &quot;start&quot;: 201
+  }
+]
+</pre></td><td><pre></pre></td></tr><tr><td>allele-frequency</td><td class='ok'>ok</td><td>0.22</td><td><pre>[
+  {
+    &quot;chrom&quot;: &quot;chr1&quot;,
+    &quot;pos&quot;: 100,
+    &quot;ref&quot;: &quot;A&quot;,
+    &quot;alt&quot;: &quot;G&quot;,
+    &quot;allele_frequency&quot;: 0.25,
+    &quot;depth&quot;: 40
+  }
+]
+</pre></td><td><pre></pre></td></tr><tr><td>genome-diff</td><td class='ok'>ok</td><td>0.19</td><td><pre>[
+  {
+    &quot;position&quot;: 51,
+    &quot;reference&quot;: 84,
+    &quot;alternate&quot;: 65
+  },
+  {
+    &quot;position&quot;: 151,
+    &quot;reference&quot;: 67,
+    &quot;alternate&quot;: 71
+  }
+]
+</pre></td><td><pre></pre></td></tr></tbody></table>
+</body></html>
